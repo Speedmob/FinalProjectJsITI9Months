@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+
+<form id="regForm" onsubmit="return handleSignup(event)">
+    <h2 style="text-align: center;">Sign Up</h2>
+    
+    <div>
+        <label>First Name:</label>
+        <input type="text" id="fName" onfocus="lightUp(this)" onblur="validateName(this, 'fNameErr')">
+        <span id="fNameErr" class="error-msg">Must be letters only (min 3)</span>
+    </div>
+
+    <div>
+        <label>Last Name:</label>
+        <input type="text" id="lName" onfocus="lightUp(this)" onblur="validateName(this, 'lNameErr')">
+        <span id="lNameErr" class="error-msg">Must be letters only (min 3)</span>
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <input type="email" id="uEmail" onfocus="lightUp(this)" onblur="validateEmail(this)">
+        <span id="emailErr" class="error-msg">Invalid email format</span>
+    </div>
+
+    <div>
+        <label>Password:</label>
+        <input type="password" id="pass1" onfocus="lightUp(this)" onblur="checkPass('p1')">
+        <span id="passTErr" class="error-msg">1 Capital, 1 small and 1 number required</span>
+    </div>
+
+    <div>
+        <label>Confirm Password:</label>
+        <input type="password" id="pass2" onfocus="lightUp(this)" onblur="checkPass('')">
+        <span id="passErr" class="error-msg">Passwords do not match</span>
+    </div>
+
+    <button type="submit">Register</button>
+    <a href="index.html">Already have an account? Login</a>
+</form>
+
+<script src="signup.js"></script>
+</body>
+</html>

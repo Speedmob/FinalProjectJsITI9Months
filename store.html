@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Store</title>
+    <link rel="stylesheet" href="store.css">
+</head>
+<body onload="initStore()">
+
+    <div class="top-bar">
+        <span id="welcome-msg" style="font-weight:bold; color: #333;">Welcome</span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="slideshow-container">
+        <div class="slide fade">
+            <img src="" alt="Bag">
+        </div>
+        <div class="slide fade">
+            <img src="" alt="Shirt">
+        </div>
+        <div class="slide fade">
+            <img src="" alt="Jacket">
+        </div>
+
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+    </div>
+
+    <div class="dots-container">
+        <input type="radio" name="slideDot" class="dot-input" onclick="currentSlide(1)" checked>
+        <input type="radio" name="slideDot" class="dot-input" onclick="currentSlide(2)">
+        <input type="radio" name="slideDot" class="dot-input" onclick="currentSlide(3)">
+    </div>
+
+    <h2 style="text-align: center; margin-top: 30px;">Our Products</h2>
+    <div id="product-list" class="products-grid">
+        <p>Loading products...</p>
+    </div>
+
+<script src="store.js"></script>
+</body>
+</html>
