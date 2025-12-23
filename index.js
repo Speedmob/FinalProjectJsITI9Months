@@ -7,29 +7,36 @@ function getCookie(name) {
 
 function handleLogin(e) {
     e.preventDefault();
-    
+
     const enteredEmail = document.getElementById('loginEmail').value;
     const enteredPass = document.getElementById('loginPass').value;
-    
+
     const usersCookie = getCookie("registeredUsers");
-    
+
     if (usersCookie) {
         try {
             const users = JSON.parse(decodeURIComponent(usersCookie));
-            
-            const validUser = users.find(u => u.email === enteredEmail && u.pass === enteredPass);
+            const targetUser = users.find(u => u.email === enteredEmail);
 
-            if (validUser) {
-                document.cookie = "sessionCookie=" + validUser.fName + "|" + validUser.email + ";path=/";
-                window.location.href = "store.html";
-            } else {
-                alert("Wrong email or password!");
+            if (!targetUser) {
+                alert("Account not found. Redirecting to sign up...");
+                window.location.href = "signup.html";
+            } 
+            else {
+                if (targetUser.pass === enteredPass) {
+                    document.cookie = "sessionCookie=" + targetUser.fName + "|" + targetUser.email + ";path=/";
+                    window.location.href = "store.html";
+                } else {
+                    alert("Wrong password!");
+                }
             }
+
         } catch (err) {
             console.error("Cookie error:", err);
             alert("Error reading user data.");
         }
     } else {
-        alert("No users registered yet. Please sign up.");
+        alert("No users registered yet. Redirecting to sign up...");
+        window.location.href = "signup.html";
     }
 }
